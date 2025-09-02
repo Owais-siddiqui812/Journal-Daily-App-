@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Journal - Register</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      overflow: hidden;
+    }
+
+    /* Container Animation */
+    .register-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+      opacity: 0;
+      transform: translateY(-50px);
+      animation: slideIn 1s ease-out forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #333;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Floating Labels */
+    label {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #777;
+      font-size: 0.95rem;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.9rem 0.75rem 0.9rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      border-color: #5563DE;
+      box-shadow: 0 0 6px rgba(85, 99, 222, 0.4);
+    }
+
+    input:focus + label,
+    input:not(:placeholder-shown) + label {
+      top: -8px;
+      left: 8px;
+      background: #fff;
+      padding: 0 6px;
+      font-size: 0.75rem;
+      color: #5563DE;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: #5563DE;
+      color: #fff;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s;
+    }
+
+    .btn:hover {
+      background: #4451b8;
+      transform: scale(1.03);
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .links a {
+      color: #5563DE;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .links a:hover {
+      color: #333;
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 1.5rem;
+        border-radius: 15px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      input, .btn {
+        font-size: 0.95rem;
+        padding: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>Create an Account</h2>
+    <form action="/register" method="POST">
+      <div class="form-group">
+        <input type="text" id="username" name="username" placeholder=" " required>
+        <label for="username">Username</label>
+      </div>
+      
+      <div class="form-group">
+        <input type="password" id="password" name="password" placeholder=" " required>
+        <label for="password">Password</label>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <div class="links">
+      <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{% extends "dashboard.html" %}
+{% block title %}Search Notes{% endblock %}
+
+{% block content %}
+<h3 class="section-title">🔍 Search Notes</h3>
+
+<style>
+  /* Search bar container */
+  .search-container {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .search-box input, .search-box input[type="date"] {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+
+  .search-box button {
+    background: #4a6cf7;
+    border: none;
+    color: white;
+    padding: 0 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .search-box button:hover {
+    background: #3756d6;
+  }
+
+  /* Results Grid */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .note-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+
+  .note-card h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 0.6rem;
+  }
+
+  .note-card p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 0.8rem;
+    word-wrap: break-word;
+  }
+
+  .note-date {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: auto;
+  }
+
+  /* Empty state */
+  .no-results {
+    text-align: center;
+    margin-top: 2rem;
+    color: #666;
+    font-size: 1rem;
+  }
+</style>
+
+<!-- 🔍 Search Bar -->
+<div class="search-container">
+  <form method="GET" action="/search" class="search-box">
+    <input type="text" name="q" placeholder="Search by keyword..." value="{{ request.args.get('q', '') }}">
+    <input type="date" name="date" value="{{ request.args.get('date', '') }}">
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<!-- 📄 Results -->
+<div class="notes-grid">
+  {% for note in results %}
+  <div class="note-card">
+    <h4>{{ note.title or "Untitled" }}</h4>
+    <p>{{ note.content }}</p>
+    <small class="note-date">{{ note.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+  </div>
+  {% else %}
+  <p class="no-results">❌ No matching notes found. Try another keyword or date.</p>
+  {% endfor %}
+</div>
+{% endblock %}

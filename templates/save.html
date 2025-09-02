@@ -1,0 +1,160 @@
+{% extends "dashboard.html" %}
+{% block title %}Saved Notes{% endblock %}
+
+{% block content %}
+<!-- ✅ Notes List -->
+<h3 class="section-title">🗂️ Saved Notes</h3>
+
+<style>
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .note-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+
+  .note-card h4 {
+    margin-bottom: 0.6rem;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .note-card p {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+  }
+
+  .note-date {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: auto;
+  }
+
+  .note-actions {
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn.delete {
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: #ff4d4d;
+    color: white;
+    transition: background 0.2s ease;
+  }
+
+  .btn.delete:hover {
+    background: #e63939;
+  }
+
+  /* Responsive Title */
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #34495e;
+    text-align: center;
+  }
+  .notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.note-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.note-card h4 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 0.6rem;
+}
+
+.note-card p {
+  font-size: 0.95rem;
+  color: #555;
+  flex-grow: 1;
+  margin-bottom: 0.8rem;
+}
+
+.note-date {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: auto;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.8rem;
+}
+
+.btn.delete {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn.delete:hover {
+  background: #e63939;
+}
+
+</style>
+
+<div class="notes-grid">
+    {% for note in entries %}
+    <div class="note-card">
+        <h4>{{ note.title }}</h4>
+        <p>{{ note.content }}</p>
+        <small class="note-date">{{ note.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+        <div class="note-actions">
+            <a href="/delete/{{ note.id }}" class="btn delete">🗑️ Delete</a>
+        </div>
+    </div>
+    {% else %}
+    <p style="text-align:center; color:#666; margin-top:1rem;">No notes yet. Start by adding ✍️</p>
+    {% endfor %}
+</div>
+{% endblock %}

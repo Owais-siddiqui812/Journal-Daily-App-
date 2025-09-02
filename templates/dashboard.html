@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Your Notes{% endblock %}
+
+{% block content %}
+<h2 class="page-title">📒 Your Notes</h2>
+
+<!-- ✅ Note Form -->
+<div class="note-form">
+    <form method="POST" action="/add">
+        <input type="text" name="title" placeholder="Note Title" required>
+        <textarea name="content" rows="4" placeholder="Write your note here..." required></textarea>
+        <button type="submit">➕ Add Note</button>
+    </form>
+</div>
+
+<hr>
+
+<!-- ✅ Notes List -->
+
+<style>
+/* Page Titles */
+.page-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.section-title {
+    margin: 25px 0 10px;
+    font-size: 1.4rem;
+    color: #555;
+}
+
+/* Note Form */
+.note-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.note-form input, 
+.note-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.note-form button {
+    align-self: flex-start;
+    background: #4a6cf7;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.note-form button:hover {
+    background: #3652c6;
+}
+
+/* Notes Grid */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Note Card */
+.note-card {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.note-card h4 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: #222;
+}
+
+.note-card p {
+    flex-grow: 1;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.note-date {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Actions */
+.note-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn.edit {
+    background-color: #3f51b5;
+    color: white;
+}
+
+.btn.edit:hover {
+    background-color: #2c3e9f;
+}
+
+.btn.delete {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn.delete:hover {
+    background-color: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    .note-form button {
+        width: 100%;
+    }
+}
+</style>
+
+{% endblock %}
